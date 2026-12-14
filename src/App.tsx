@@ -15,6 +15,7 @@ import { isCorrectSurahAnswer } from "./utils/surahMatching";
 import { darkColors, lightColors, type AppColors } from "./theme/palettes";
 import type { AyahPayload, ChallengeConfig, ChallengeMode, ChallengeOutcome, ChallengeSessionRecord, PracticeMode, UserProgress } from "./types/challenge";
 import type { CompetitionConfig, CompetitionParticipant, CompetitionQuestionType } from "./types/competition";
+import { normalizeArabicAnswer } from "./utils/arabicAnswer";
 
 type Language = "en" | "ar";
 type ThemeSetting = "light" | "dark" | "system";
@@ -762,7 +763,7 @@ function CompetitionPlay({ config, onExit }: { config: CompetitionConfig; onExit
     if (!ayah || !answer.trim() || remaining === 0 || resolved) return;
     const correct = questionKind === "guessSurah"
       ? isCorrectSurahAnswer(answer, ayah.surahNumber).ok
-      : Boolean(wordPick && normalizeAnswer(answer) === normalizeAnswer(wordPick.word));
+      : Boolean(wordPick && normalizeArabicAnswer(answer) === normalizeArabicAnswer(wordPick.word));
     setFeedback(correct ? t("correctFeedback") : t("incorrect"));
     if (correct) {
       setResolved(true);
@@ -821,7 +822,6 @@ function CompetitionPlay({ config, onExit }: { config: CompetitionConfig; onExit
     </Card>}
   </Page>;
 }
-function normalizeAnswer(value: string) { return value.normalize("NFC").replace(/[\u064B-\u065F\u0670\u0640]/g, "").trim().toLowerCase(); }
 function wrapText(context: CanvasRenderingContext2D, value: string, maxWidth: number) {
   const rows: string[] = [];
   let line = "";
@@ -893,7 +893,7 @@ function ChallengePage() {
     event.preventDefault();
     if (!ayah || resolved) return;
     if (!answer.trim()) { setFeedback(t("enterAnswer")); setFeedbackKind("error"); return; }
-    const correct = actualQuestionKind === "guessSurah" ? isCorrectSurahAnswer(answer, ayah.surahNumber).ok : Boolean(wordPick && normalizeAnswer(answer) === normalizeAnswer(wordPick.word));
+    const correct = actualQuestionKind === "guessSurah" ? isCorrectSurahAnswer(answer, ayah.surahNumber).ok : Boolean(wordPick && normalizeArabicAnswer(answer) === normalizeArabicAnswer(wordPick.word));
     if (correct) {
       setResolved(true); setFeedbackKind("success"); setFeedback(t(actualQuestionKind === "missingWord" ? "correctWord" : "correctFeedback"));
       if (total > 1) setSessionCorrectCount((count) => count + 1);

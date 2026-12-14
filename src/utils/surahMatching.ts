@@ -1,4 +1,5 @@
 import { QURAN_SURAHS, type QuranSurah, SURAH_ALIASES, SURAH_BY_NUMBER } from "../data/quranSurahs";
+import { normalizeArabicAnswer } from "./arabicAnswer";
 
 const ARABIC_BLOCK = /[\u0600-\u06FF]/;
 
@@ -25,7 +26,7 @@ function toLatinDigits(input: string): string {
 
 /**
  * Shared normalization pipeline for Arabic + English + numbers.
- * - Lowercase, trim, collapse spaces
+ * - Normalize Arabic spelling variants, lowercase, trim, collapse spaces
  * - Hyphens → spaces
  * - Strip common apostrophes (English names)
  * - Remove Arabic diacritics / tatweel
@@ -36,18 +37,9 @@ export function normalize(text: string): string {
     return "";
   }
   let t = toLatinDigits(text.trim());
-  t = t.toLowerCase();
   t = t.replace(/-/g, " ");
   t = t.replace(/['’`ʼ]/g, "");
-  t = t.replace(/\s+/g, " ");
-  t = t.replace(/[\u0610-\u061A\u0640\u064B-\u065F\u0670]/g, "");
-  t = t.replace(/[إأآٱ]/g, "ا");
-  t = t.replace(/ة/g, "ه");
-  t = t.replace(/ى/g, "ي");
-  t = t.replace(/ؤ/g, "و");
-  t = t.replace(/ئ/g, "ي");
-  t = t.replace(/\s+/g, " ");
-  return t.trim();
+  return normalizeArabicAnswer(t);
 }
 
 /**
