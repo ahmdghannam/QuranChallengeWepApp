@@ -2,6 +2,8 @@
 
 A responsive React and TypeScript browser version of Quran Challenge. English and Arabic interfaces, light and dark themes, four practice modes, schedule configuration, and progress history are included. App data is stored locally in the current browser.
 
+**Live website:** https://ahmdghannam.github.io/QuranChallengeWepApp/
+
 ## Run locally
 
 ```sh

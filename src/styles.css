@@ -101,8 +101,9 @@ button:disabled { cursor: not-allowed; opacity: .46; }
 .row-chevron { color: var(--text-secondary); }
 .pin-button { display: grid; flex: 0 0 40px; width: 40px; height: 40px; place-items: center; color: var(--text-secondary); background: var(--surface-alt); border: 0; border-radius: 50%; }
 .pin-button.selected { color: var(--primary); background: color-mix(in srgb, var(--primary) 14%, var(--surface)); }
-.schedule-actions { display: grid; gap: 10px; }
-.schedule-link { display: flex; min-height: 58px; align-items: center; gap: 12px; padding: 0 17px; color: var(--text-primary); background: var(--surface); border: 1px solid var(--outline); border-radius: 13px; }
+.schedule-actions { display: grid; gap: 0; padding: 0; overflow: hidden; }
+.schedule-link { display: flex; min-height: 58px; align-items: center; gap: 12px; padding: 0 17px; color: var(--text-primary); background: var(--surface); border-bottom: 1px solid var(--outline); }
+.schedule-link:last-child { border-bottom: 0; }
 .schedule-link svg:first-child { color: var(--primary); }
 .schedule-link span { flex: 1; font-size: 14px; font-weight: 500; }
 .schedule-link:hover { background: var(--surface-alt); }
@@ -163,6 +164,10 @@ input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary)
 .check-row { display: flex; align-items: center; gap: 10px; color: var(--text-primary); font-size: 14px; }
 .question-kind-select { display: grid; gap: 11px; align-content: start; }
 .question-kind-select > strong { font-size: 13px; }
+.settings-card-copy { margin: 0; color: var(--text-secondary); font-size: 13px; line-height: 1.6; }
+.count-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; padding: 4px; background: var(--surface-alt); border-radius: 11px; }
+.count-option { min-height: 43px; color: var(--text-primary); background: transparent; border: 0; border-radius: 8px; }
+.count-option.active { color: var(--on-primary); background: var(--primary); }
 .scoreboard { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 13px; }
 .score-chip { display: flex; min-height: 37px; align-items: center; gap: 7px; padding: 0 10px; border: 1px solid var(--outline); border-radius: 20px; font-size: 12px; }
 .score-chip.current { background: var(--surface-alt); }
@@ -178,6 +183,9 @@ input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary)
 .answer-form input { flex: 1; min-width: 0; min-height: 46px; }
 .answer-form .button { flex: 0 0 auto; }
 .challenge-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.award-card { display: grid; gap: 8px; margin-top: 14px; background: var(--surface-alt); }
+.award-card strong { font-size: 15px; }
+.award-card p { margin: 0; color: var(--text-secondary); font-size: 13px; }
 .feedback { margin: 17px 0 0; padding: 12px; border-radius: 10px; background: var(--surface-alt); font-size: 14px; line-height: 1.55; text-align: center; }
 .feedback.success { color: var(--success); }
 .feedback.error { color: var(--danger); }
